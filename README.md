@@ -1,54 +1,41 @@
 # MTKClient Portable
 
-## Platform
+[MTKClient](https://github.com/bkerler/mtkclient) for Windows, ready to run. No Python, no pip, no packages to install: unzip it, install one USB driver, and go.
 
-Windows.
+**[Download MTKClientPortable.zip](https://github.com/the-curious-2025/MTKClientPortable/releases/latest/download/MTKClientPortable.zip)** (438 MB, about 1.1 GB unzipped) · [all releases](https://github.com/the-curious-2025/MTKClientPortable/releases)
 
-## What is this?
+## What's inside
 
-A portable build of MTKClient that can be moved to another computer without installing Python, pip, or extra packages. The required environment is already included.
+- MTKClient, a snapshot from September 2025
+- Its own Python 3.12, with every library MTKClient needs, including the GUI (PySide6)
+- `usbdk.msi`, the USB driver MTKClient talks to the phone through
 
-## How does it work?
+Nothing is installed on your computer except the driver. You can keep the folder on a USB stick and run it on another PC.
 
-The folder contains a bundled Python environment together with the libraries MTKClient needs, so the tool can run without a separate setup.
+## How to use it
 
-## Quick Start
+1. Download `MTKClientPortable.zip` from the link above and unzip it anywhere.
+2. Open the `MTKCliantPortable` folder and run **`usbdk.msi`** once. MTKClient can't see the phone without it.
+3. Start MTKClient:
+   - **`mtk_gui.bat`** opens the window version.
+   - **`mtk.bat`** is the command line, and takes the same arguments as `mtk` in the [MTKClient docs](https://github.com/bkerler/mtkclient#usage).
+4. Connect the phone in BROM or preloader mode (usually: phone off, hold a volume key, plug in the cable).
 
-1. **Download or clone this repository**
-2. **Extract `MTKClientPortable.zip`** to the location you want to use
-3. **Install `usbdk.exe`** from inside the ZIP
-   - This is required for USB drivers to function properly
-   - Without it, MTKClient may not detect or communicate with the device correctly
-4. **Run MTKClient**
-   - Command line: Run `mtk.bat`
-   - GUI mode: Run `mtk_gui.bat`
+## If something doesn't work
 
-## Important Requirements
+- **The phone isn't detected:** make sure `usbdk.msi` finished installing, then try another USB port and cable. Rear ports on a desktop are usually more reliable.
+- **Access or driver errors:** run the `.bat` file as Administrator.
+- **It worked once and then stopped:** unplug the phone, close MTKClient, and start again from step 3.
 
-⚠️ **You MUST install usbdk.exe before using MTKClient Portable** ⚠️
+Still stuck? [Open an issue](https://github.com/the-curious-2025/MTKClientPortable/issues) with what you ran and what it printed.
 
-The usbdk driver is essential and is included in the ZIP file. Install it first, then you can run MTKClient.
+## Credits
 
-## Testing Status
+- MTKClient by [bkerler](https://github.com/bkerler/mtkclient) and its contributors. All the real work is theirs.
+- The portable package by [iosi poli](https://github.com/sesese1234).
 
-This package has not been tested on every machine, but the checks done so far were successful and the build worked well in practice.
+If this saved you an afternoon of installing Python, a star helps other people find it.
 
-## Troubleshooting
+## License
 
-If you encounter issues:
-- Ensure usbdk.exe was installed correctly
-- Try running as Administrator
-- Check the USB cable and port
-- Verify device drivers are properly installed
-
-## Credit
-
-[iosi poli](https://github.com/sesese1234)
-
-## About MTKClient
-
-MTKClient is a versatile tool for working with MediaTek devices. For more information about the original project, visit the [MTKClient GitHub repository](https://github.com/bkerler/mtkclient).
-
----
-
-**License**: See LICENSE file for details.
+The packaging in this repository is MIT, see [LICENSE](LICENSE). MTKClient inside the ZIP is GPL-3.0, and its full source is included in the package. See the [MTKClient repository](https://github.com/bkerler/mtkclient) for its license.
